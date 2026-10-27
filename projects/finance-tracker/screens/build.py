@@ -1,5 +1,5 @@
 """Builds the six finance-tracker HTML drafts (self-contained files) from shared parts."""
-import sys, pathlib
+import sys, pathlib, re
 
 OUT = pathlib.Path(sys.argv[1])
 
@@ -53,7 +53,7 @@ svg.i.s24 { width:24px; height:24px; }
 .r { text-align:right; }
 
 /* Frames */
-.frame { background:var(--surface-page); overflow:hidden; }
+.frame { background:var(--surface-page); overflow:hidden; flex:none; }
 .frame.mobile { width:390px; height:844px; display:flex; flex-direction:column; }
 .frame.desktop { width:1440px; min-height:900px; display:flex; flex-direction:row; align-items:stretch; }
 
@@ -185,8 +185,31 @@ ICONS = {
 }
 
 
+def _scale_path(d, k):
+    out, i = [], 0
+    for cmd, args in re.findall(r"([A-Za-z])([^A-Za-z]*)", d):
+        nums = [float(n) for n in re.findall(r"-?\d*\.?\d+", args)]
+        if cmd in "Aa":
+            scaled = [n if j % 7 in (2, 3, 4) else n * k for j, n in enumerate(nums)]
+        else:
+            scaled = [n * k for n in nums]
+        out.append(cmd + " ".join(f"{n:.3f}".rstrip("0").rstrip(".") for n in scaled))
+    return "".join(out)
+
+
+def _scale_markup(markup, k):
+    markup = re.sub(r'd="([^"]*)"', lambda m: f'd="{_scale_path(m.group(1), k)}"', markup)
+    return re.sub(r'(?<=[\s])(cx|cy|r|x|y|width|height|rx)="([\d.]+)"',
+                  lambda m: f'{m.group(1)}="{float(m.group(2)) * k:g}"', markup)
+
+
 def ic(name, cls=""):
-    return f'<svg class="i {cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>'
+    # The Figma importer ignores viewBox scaling, so geometry is drawn at the final pixel size.
+    size = 16 if "s16" in cls else 24 if "s24" in cls else 20
+    k = size / 24
+    body = _scale_markup(ICONS[name], k)
+    return (f'<svg class="i {cls}" width="{size}" height="{size}" viewBox="0 0 {size} {size}" '
+            f'style="stroke-width:{1.8 * k:g}" aria-hidden="true">{body}</svg>')
 
 
 # ---------- data (one source so every screen agrees) ----------
@@ -335,43 +358,52 @@ STATS = [
 ]
 
 
-def line_chart(height, labels=True):
-    # 30-day balance; payroll jumps around Oct 12 and Oct 26.
-    pts = [(0, 132), (50, 128), (100, 136), (150, 120), (200, 124), (250, 92), (300, 100),
+def line_chart(height, width, labels=True):
+    # 30-day balance; payroll jumps around Oct 12 and Oct 26. Points are defined on a 600x180 grid
+    # and mapped to the real pixel size so the Figma importer doesn't have to scale the SVG.
+    raw = [(0, 132), (50, 128), (100, 136), (150, 120), (200, 124), (250, 92), (300, 100),
            (350, 106), (400, 96), (450, 102), (500, 62), (550, 48), (600, 44)]
+    pts = [(round(x / 600 * width, 1), round(y / 180 * height, 1)) for x, y in raw]
     line = "M" + " L".join(f"{x} {y}" for x, y in pts)
-    area = line + " L600 180 L0 180 Z"
-    grid = "".join(f'<line x1="0" x2="600" y1="{y}" y2="{y}" stroke="var(--border-subtle)" stroke-width="1" vector-effect="non-scaling-stroke"/>'
-                   for y in (30, 90, 150))
+    area = line + f" L{width} {height} L0 {height} Z"
+    grid = "".join(f'<line x1="0" x2="{width}" y1="{y}" y2="{y}" stroke="var(--border-subtle)" stroke-width="1"/>'
+                   for y in (round(height * 0.17, 1), round(height * 0.5, 1), round(height * 0.83, 1)))
     x_axis = ""
     if labels:
         x_axis = ('<div class="row between t-body-small c-tertiary" data-name="X Axis">'
                   + "".join(f"<span>{d}</span>" for d in ("Sep 28", "Oct 5", "Oct 12", "Oct 19", "Oct 26")) + "</div>")
+    axis_row = (f'<div class="row g3" data-name="X Axis Row"><div style="width:30px" class="hug"></div><div class="fill">{x_axis}</div></div>'
+                if labels else "")
     return f'''<div class="col g2 chart" data-ds="Line Chart" data-name="Line Chart / Balance" data-sizing="fill">
   <div class="row g3 stretch" data-name="Plot">
-    <div class="col between t-body-small c-tertiary hug" data-name="Y Axis" style="height:{height}px"><span>$25k</span><span>$24k</span><span>$23k</span></div>
-    <svg class="fill" viewBox="0 0 600 180" preserveAspectRatio="none" style="height:{height}px" role="img" aria-label="Balance over the last 30 days, rising from $23,082 to $24,318">
+    <div class="col between t-body-small c-tertiary hug" data-name="Y Axis" style="height:{height}px; width:30px"><span>$25k</span><span>$24k</span><span>$23k</span></div>
+    <svg class="hug" width="{width}" height="{height}" viewBox="0 0 {width} {height}" style="width:{width}px; height:{height}px" role="img" aria-label="Balance over the last 30 days, rising from $23,082 to $24,318">
       {grid}
       <path d="{area}" fill="var(--text-positive)" fill-opacity="0.12"/>
-      <path d="{line}" fill="none" stroke="var(--text-positive)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+      <path d="{line}" fill="none" stroke="var(--text-positive)" stroke-width="2" stroke-linejoin="round"/>
     </svg>
   </div>
-  <div class="row g3"><div style="width:32px" class="hug"></div><div class="fill">{x_axis}</div></div>
+  {axis_row}
 </div>'''
 
 
 def donut(size):
+    import math
     total = sum(b[1] for b in BUDGETS)
-    circ = 326.73  # 2πr, r = 52
-    segs, cum = [], 0.0
+    c, r, sw = size / 2, size / 2 - 8, 16
+    gap = 0.03  # radians between segments
+    segs, a0 = [], -math.pi / 2
     for name, spent, _, color, _ in BUDGETS:
-        length = spent / total * circ
-        segs.append(f'<circle cx="64" cy="64" r="52" fill="none" stroke="var({color})" stroke-width="16" '
-                    f'stroke-dasharray="{length - 2:.1f} {circ:.2f}" stroke-dashoffset="{-cum:.1f}"/>')
-        cum += length
+        sweep = spent / total * 2 * math.pi
+        a1 = a0 + sweep - gap
+        x0, y0, x1, y1 = c + r * math.cos(a0), c + r * math.sin(a0), c + r * math.cos(a1), c + r * math.sin(a1)
+        large = 1 if sweep - gap > math.pi else 0
+        segs.append(f'<path d="M{x0:.2f} {y0:.2f} A{r:.2f} {r:.2f} 0 {large} 1 {x1:.2f} {y1:.2f}" fill="none" '
+                    f'stroke="var({color})" stroke-width="{sw}"/>')
+        a0 += sweep
     return f'''<div class="hug" data-ds="Donut Chart" data-name="Donut Chart / Spending" style="position:relative; width:{size}px; height:{size}px">
-  <svg viewBox="0 0 128 128" width="{size}" height="{size}" style="transform:rotate(-90deg)" role="img" aria-label="Spending by category">
-    <circle cx="64" cy="64" r="52" fill="none" stroke="var(--surface-raised)" stroke-width="16"/>{"".join(segs)}
+  <svg width="{size}" height="{size}" viewBox="0 0 {size} {size}" role="img" aria-label="Spending by category">
+    <circle cx="{c:g}" cy="{c:g}" r="{r:g}" fill="none" stroke="var(--surface-raised)" stroke-width="{sw}"/>{"".join(segs)}
   </svg>
   <div class="col" data-name="Center Label" style="position:absolute; inset:0; align-items:center; justify-content:center">
     <span class="t-heading-h2">$1,532</span><span class="t-body-small c-secondary">spent</span>
@@ -459,7 +491,7 @@ def dashboard(viewport):
 <div class="row g6 stretch" data-name="Row / Overview" data-sizing="fill">
   <section class="card fill" style="flex-grow:2" data-ds="Card" data-name="Card / Balance" data-sizing="fill">
     <div class="row between top" data-name="Header">{balance_block()}{segmented()}</div>
-    {line_chart(200)}
+    {line_chart(200, 699)}
   </section>
   <div class="col g6 hug" style="width:320px" data-name="Stats" data-sizing="fixed">
     {"".join(stat_card(*s) for s in STATS)}
@@ -482,7 +514,7 @@ def dashboard(viewport):
 <section class="card" data-ds="Card" data-name="Card / Balance" data-sizing="fill">
   {balance_block()}
   {segmented()}
-  {line_chart(120, labels=False)}
+  {line_chart(120, 274, labels=False)}
 </section>
 <div class="row g3 hscroll" data-name="Stats" data-sizing="fill">
   {"".join(stat_card(*s) for s in STATS)}

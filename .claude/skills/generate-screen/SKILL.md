@@ -14,7 +14,9 @@ description: Build a LOCAL HTML draft of a screen using the project's design-sys
 2. The design system named in the brief → **read** `ds-[slug]-variables`, `ds-[slug]-type`,
    `ds-[slug]-components` (SKILL.md + the group files you'll need). Name them to yourself;
    the type skill is the one most often skipped. If they don't exist → stop, suggest
-   `/train-design-system`.
+   `/train-design-system`. If the project has no design at all (no DS, no pinned visual
+   direction), use the `frontend-design` skill first to agree a design plan, then save it as
+   `ds-[slug]-*` skills. Never use it when a DS or brief already sets the look.
 3. Look at the reference images themselves, not just refs.md.
 
 ## Build

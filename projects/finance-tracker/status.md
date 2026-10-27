@@ -2,11 +2,22 @@
 
 Newest entry on top. Claude appends here at the end of every session.
 
-## Figma call budget (free plan, ~6 a month)
+## Figma call budget (free plan, 20 a month on Starter View seat)
 | Date | Call | Purpose |
 |---|---|---|
 | 2026-10-27 | create_session + get_metadata | Connection check on the Untitled file (empty) |
 | 2026-10-27 | html_to_figma + get_metadata | Imported all 6 screens in one call (selector `.frame`); read back node 14:2 to check structure |
+| 2026-10-27 | html_to_figma | Re-import v2 with pixel-size SVGs (icons, charts, donut). New page, nodes 53:2 to 58:2 |
+
+## 2026-10-27 (design system in Figma)
+- **Done:** Deleted the old v1 frames (both imports were on `Page 1`, not separate pages). Created 27 paint styles + 10 text styles from the values used in the UI and applied them to all six v2 frames (audit: 0 of 412 text, 582 fills, 335 strokes left unstyled). Built the `Design System` page (id 62:2): colour palette, type scale, and Button (6 variants), Card, List Item (3 variants) components.
+- **Figma calls:** 7 `use_figma` calls this round (scan, create styles, delete + apply, build page, build components, audit + screenshot, fix + screenshot). About 12 of 20 used this month.
+- **Open:** type-scale spec labels show float noise (e.g. `-0.800000011920929px`); layer names in the screens are still generic; about 15% of imported frames have no auto layout; spacing and radius are plain numbers, not variables.
+- **Next:** User reviews the Design System page; decide on layer renaming and instancing the components in the screens.
+
+## 2026-10-27 (import v2)
+- **Done:** Fixed SVG scaling (icons, line chart, donut drawn at final pixel size) in `screens/build.py` and re-imported. https://www.figma.com/design/0h0Dzw4UwH7F3bYimZE5iy?node-id=53-2 (nodes 53:2 to 58:2, same order as v1). Awaiting user's check; ~5 of 20 calls used.
+- **Next:** User reviews v2 in Figma; remaining misses go in fix-list; then build variables / styles / components.
 
 ## 2026-10-27 (import)
 - **Done:** Imported all 6 frames into the Untitled file via `html_to_figma`. https://www.figma.com/design/0h0Dzw4UwH7F3bYimZE5iy?node-id=14-2 (node ids 14:2 to 19:2: mobile dashboard/transactions/budget, then desktop in the same order).
@@ -23,3 +34,8 @@ Newest entry on top. Claude appends here at the end of every session.
 - **Figma frames:** none yet.
 - **Open issues:** see `fix-list.md`.
 - **Next:** User reviews the DS preview → then draft 6 screens (Dashboard, Transactions, Budget × mobile 390 + desktop 1440) as local HTML.
+
+## 2026-10-27 — Component swap
+- 3 more use_figma calls + 2 screenshots (~15 of 20 monthly calls used).
+- 21 transaction/budget rows are now List Item instances (new Icon swap property, 7 icon components in "Icon Library" on the Design System page). 6 ghost "View all"/"View budget" buttons are Button (Ghost/Sm) instances.
+- Not swapped: cards (contents vary), desktop table rows (5 columns, no matching component), primary/secondary buttons, chips.

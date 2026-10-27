@@ -4,7 +4,7 @@
 **Starter plan with a View seat** (checked with `whoami` on 2026-10-27).
 
 Why it exists: Figma limits MCP use on Starter plans and View/Collab seats to a very small number
-of tool calls (about 6 per month, per Figma's rate-limit docs:
+of tool calls (20 per month, per Figma's rate-limit docs:
 https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/). A normal `/push-to-figma`
 needs dozens of `use_figma` calls, so the standard pipeline in `workflow.md` doesn't fit. This
 version keeps the same stages but moves almost all of the work local.
@@ -29,7 +29,7 @@ version keeps the same stages but moves almost all of the work local.
 
 ## Rules for Claude on this plan
 
-- **Ask before any Figma MCP call** and say what it costs ("this uses 1 of your ~6 monthly
+- **Ask before any Figma MCP call** and say what it costs ("this uses 1 of your 20 monthly
   calls"). Never loop over `use_figma` or take verification screenshots on your own.
 - Prefer **screenshots the user provides** over `get_screenshot`, `get_variable_defs` or
   `get_metadata`.

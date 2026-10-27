@@ -19,6 +19,9 @@ description: Scaffold a new design project in projects/[slug]/ from the template
    doesn't know yet, suggest exploring first in Google Stitch (free, mobile works best) and
    coming back — see `knowledgebase/workflow.md` Stage 1.
 4. If the named design system has no `ds-*` skills → suggest `/train-design-system` next.
+   If the user has **no design system and no visual direction** (no palette, type or brand),
+   say so in the brief and make the next step the `frontend-design` skill: propose a design plan,
+   get approval, then save it as `ds-[slug]-*` skills. Skip this if the user already named a look.
 5. Write the first `status.md` entry (today's date, "project created", next step).
 6. Tell the user the next step: drop 2–4 reference screenshots in `projects/[slug]/refs/` and
    run `/research-refs [slug]`.

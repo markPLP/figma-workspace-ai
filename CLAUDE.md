@@ -30,8 +30,8 @@ Claude reads this file at the start of every session. Each project also has its 
 
 Full pipeline: `knowledgebase/workflow.md`. Tool choice + token budget: `knowledgebase/tool-choice.md`.
 
-> **Active mode: Free-plan workflow.** The Figma account is on Starter with a View seat (about 6
-> MCP calls a month). Follow `knowledgebase/free-plan-workflow.md`: draft locally in HTML,
+> **Active mode: Free-plan workflow.** The Figma account is on Starter with a View seat (20 MCP tool
+> calls a month). Follow `knowledgebase/free-plan-workflow.md`: draft locally in HTML,
 > rebuild or import into Figma, and **ask before every Figma MCP call**. It overrides the push
 > and training steps below until the plan is upgraded.
 
@@ -63,6 +63,7 @@ figma-workspace-ai/
 │   ├── new-project/              ← /new-project — scaffold a project + brief
 │   ├── train-design-system/      ← /train-design-system — variables → type → components → ds-* skills
 │   ├── research-refs/            ← /research-refs — analyse reference screenshots into refs.md
+│   ├── frontend-design/          ← aesthetic direction; use ONLY when a project has no design yet
 │   ├── generate-screen/          ← /generate-screen — build a LOCAL HTML draft (no Figma yet)
 │   ├── push-to-figma/            ← /push-to-figma — draft → real Figma frame using the DS
 │   ├── pull-from-figma/          ← /pull-from-figma — sync your manual Figma tweaks back to local
@@ -97,6 +98,11 @@ figma-workspace-ai/
 1. Read `projects/[name]/brief.md` and `status.md`.
 2. Check which design system the brief names. If its `ds-[system]-*` skills don't exist yet,
    **stop and suggest `/train-design-system`** — don't freehand a design system.
+   **Exception — no design exists yet** (no design system, no brand/palette/type direction, and
+   the user hasn't pinned a look): load the `frontend-design` skill first, propose a compact
+   design plan (palette, type, layout, principles), get the user's OK, then save it as the
+   project's `ds-[slug]-*` skills before generating screens. If the brief or an existing DS
+   already pins the visual direction, **do not use `frontend-design`** — the brief wins.
 3. Read every `ds-[system]-*` skill explicitly (variables, type, components). Don't rely on
    auto-discovery — the type skill is the one most often skipped.
 4. Check `projects/[name]/refs/refs.md` for reference analysis.
