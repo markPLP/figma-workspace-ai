@@ -1,0 +1,21 @@
+# Images stay on disk, never in the repo (references are often other people's designs)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.webm
+
+# Exported skill zips (regenerate with /export-skills)
+exports/
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets
+.env

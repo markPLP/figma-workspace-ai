@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance DS Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Smoke test for ds-finance-variables, ds-finance-type, ds-finance-components -->
+<style>
+  :root {
+    --surface-page:#0B1426; --surface-sunken:#08101F; --surface-card:#111D35; --surface-raised:#18264A;
+    --surface-accent:#34D399; --surface-positive-subtle:#10302B; --surface-negative-subtle:#3A1B26;
+    --text-primary:#FFFFFF; --text-secondary:#A9B4CC; --text-tertiary:#8090B0;
+    --text-positive:#34D399; --text-negative:#F87171; --text-on-accent:#06231A;
+    --border-subtle:#1F2D4D; --border-default:#2A3A5E; --border-strong:#5B6C94; --border-focus:#34D399;
+    --chart-1:#60A5FA; --chart-2:#A78BFA; --chart-3:#FBBF24; --chart-4:#2DD4BF; --chart-5:#F472B6;
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px;
+    --space-8:32px; --space-10:40px; --space-12:48px;
+    --radius-sm:8px; --radius-md:12px; --radius-lg:16px; --radius-full:999px;
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--surface-page); color:var(--text-primary); font-family:Inter, system-ui, sans-serif;
+         font-variant-numeric:tabular-nums; padding:var(--space-8) var(--space-4); }
+  .t-display-amount { font-size:40px; line-height:48px; font-weight:600; letter-spacing:-0.02em; }
+  .t-heading-h1 { font-size:28px; line-height:36px; font-weight:600; letter-spacing:-0.01em; }
+  .t-heading-h2 { font-size:20px; line-height:28px; font-weight:600; letter-spacing:-0.01em; }
+  .t-heading-h3 { font-size:16px; line-height:24px; font-weight:600; }
+  .t-body-large { font-size:16px; line-height:24px; font-weight:400; }
+  .t-body-default { font-size:14px; line-height:20px; font-weight:400; }
+  .t-body-small { font-size:12px; line-height:16px; font-weight:400; }
+  .t-label-default { font-size:14px; line-height:20px; font-weight:500; }
+  .t-label-small { font-size:12px; line-height:16px; font-weight:500; letter-spacing:0.02em; }
+  .secondary { color:var(--text-secondary); } .tertiary { color:var(--text-tertiary); }
+  .positive { color:var(--text-positive); } .negative { color:var(--text-negative); }
+
+  .col { display:flex; flex-direction:column; } .row { display:flex; flex-direction:row; align-items:center; }
+  .wrap { flex-wrap:wrap; } .fill { flex:1 1 0; min-width:0; }
+  .page { max-width:1040px; margin:0 auto; gap:var(--space-10); }
+  .section { gap:var(--space-4); }
+  .card { background:var(--surface-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg);
+          padding:var(--space-6); gap:var(--space-4); }
+  .swatch { width:148px; gap:var(--space-2); }
+  .chip-color { height:56px; border-radius:var(--radius-sm); border:1px solid var(--border-default); }
+
+  .btn { height:40px; padding:0 var(--space-4); border-radius:var(--radius-md); border:0; gap:var(--space-2);
+         font:inherit; font-size:14px; line-height:20px; font-weight:500; cursor:pointer; }
+  .btn.sm { height:32px; padding:0 var(--space-3); border-radius:var(--radius-sm); font-size:12px; line-height:16px; }
+  .btn.primary { background:var(--surface-accent); color:var(--text-on-accent); }
+  .btn.secondary { background:var(--surface-raised); color:var(--text-primary); border:1px solid var(--border-default); }
+  .btn.ghost { background:transparent; color:var(--text-secondary); }
+  .btn:focus-visible, .input:focus-within { outline:2px solid var(--border-focus); outline-offset:2px; }
+  .input { height:40px; width:280px; padding:0 var(--space-3); gap:var(--space-2); background:var(--surface-raised);
+           border:1px solid var(--border-strong); border-radius:var(--radius-sm); }
+  .input input { background:none; border:0; color:var(--text-primary); font:inherit; font-size:14px; outline:none; flex:1; }
+  .input input::placeholder { color:var(--text-tertiary); }
+  .chip { height:32px; padding:0 var(--space-3); border-radius:var(--radius-full); border:1px solid var(--border-default);
+          color:var(--text-secondary); }
+  .chip.on { background:var(--surface-raised); border-color:var(--border-strong); color:var(--text-primary); }
+  .seg { background:var(--surface-sunken); padding:var(--space-1); border-radius:var(--radius-sm); gap:var(--space-1); }
+  .seg span { height:32px; padding:0 var(--space-3); display:flex; align-items:center; border-radius:6px; color:var(--text-secondary); }
+  .seg span.on { background:var(--surface-raised); color:var(--text-primary); }
+  .badge { height:24px; padding:0 var(--space-2); border-radius:var(--radius-full); gap:var(--space-1); }
+  .badge.pos { background:var(--surface-positive-subtle); color:var(--text-positive); }
+  .badge.neg { background:var(--surface-negative-subtle); color:var(--text-negative); }
+  .cat { width:40px; height:40px; border-radius:var(--radius-md); background:var(--surface-raised);
+         justify-content:center; flex:none; }
+  .cat.income { background:var(--surface-positive-subtle); color:var(--text-positive); }
+  .cat svg { width:20px; height:20px; }
+  .txn { padding:var(--space-3) var(--space-4); gap:var(--space-3); border-bottom:1px solid var(--border-subtle); }
+  .txn:last-child { border-bottom:0; }
+  .bar { height:8px; border-radius:var(--radius-full); background:var(--surface-raised); overflow:hidden; }
+  .bar > i { display:block; height:100%; border-radius:var(--radius-full); }
+  .note { max-width:640px; }
+</style>
+</head>
+<body>
+<main class="col page" data-name="DS Preview">
+
+  <header class="col section" data-name="Header">
+    <span class="t-label-small secondary">FINANCE DESIGN SYSTEM · DARK · UNREVIEWED</span>
+    <h1 class="t-heading-h1">Design system preview</h1>
+    <p class="t-body-large secondary note">Every colour, type style and component the finance-tracker screens will use. If something looks off, say so now: fixing it here fixes all six screens.</p>
+  </header>
+
+  <!-- Colour -->
+  <section class="col section" data-name="Section / Color">
+    <h2 class="t-heading-h2">Colour</h2>
+    <div class="row wrap" style="gap:var(--space-4); align-items:flex-start" id="swatches"></div>
+  </section>
+
+  <!-- Type -->
+  <section class="col section" data-name="Section / Type">
+    <h2 class="t-heading-h2">Type · Inter</h2>
+    <div class="col card" style="gap:var(--space-5)">
+      <div class="row" style="gap:var(--space-6)"><span class="t-body-small tertiary" style="width:140px">Display/Amount</span><span class="t-display-amount">$24,318.52</span></div>
+      <div class="row" style="gap:var(--space-6)"><span class="t-body-small tertiary" style="width:140px">Heading/H1</span><span class="t-heading-h1">Dashboard</span></div>
+      <div class="row" style="gap:var(--space-6)"><span class="t-body-small tertiary" style="width:140px">Heading/H2</span><span class="t-heading-h2">Spending by category</span></div>
+      <div class="row" style="gap:var(--space-6)"><span class="t-body-small tertiary" style="width:140px">Heading/H3</span><span class="t-heading-h3">Today</span></div>
+      <div class="row" style="gap:var(--space-6)"><span class="t-body-small tertiary" style="width:140px">Body/Large</span><span class="t-body-large">You're on track in 4 of 6 budgets this month.</span></div>
+      <div class="row" style="gap:var(--space-6)"><span class="t-body-small tertiary" style="width:140px">Body/Default</span><span class="t-body-default">Whole Foods Market</span></div>
+      <div class="row" style="gap:var(--space-6)"><span class="t-body-small tertiary" style="width:140px">Body/Small</span><span class="t-body-small secondary">Groceries · Chase Checking · 9:41 AM</span></div>
+      <div class="row" style="gap:var(--space-6)"><span class="t-body-small tertiary" style="width:140px">Label/Default</span><span class="t-label-default">−$84.20</span></div>
+      <div class="row" style="gap:var(--space-6)"><span class="t-body-small tertiary" style="width:140px">Label/Small</span><span class="t-label-small secondary">NEAR LIMIT</span></div>
+    </div>
+  </section>
+
+  <!-- Form elements -->
+  <section class="col section" data-name="Section / Form elements">
+    <h2 class="t-heading-h2">Form elements</h2>
+    <div class="col card">
+      <div class="row wrap" style="gap:var(--space-3)">
+        <button class="btn primary row" data-ds="Button" data-variant="Type=Primary, Size=Md, Icon=Leading">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add transaction</button>
+        <button class="btn secondary row" data-ds="Button" data-variant="Type=Secondary, Size=Md, Icon=None">Export</button>
+        <button class="btn ghost row" data-ds="Button" data-variant="Type=Ghost, Size=Md, Icon=None">Cancel</button>
+        <button class="btn primary sm row" data-ds="Button" data-variant="Type=Primary, Size=Sm, Icon=None">Save</button>
+        <button class="btn ghost sm row" data-ds="Button" data-variant="Type=Ghost, Size=Sm, Icon=None">View all</button>
+      </div>
+      <div class="row wrap" style="gap:var(--space-3)">
+        <label class="input row" data-ds="Search Input" data-variant="State=Default">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A9B4CC" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input placeholder="Search transactions">
+        </label>
+        <div class="seg row t-label-small" data-ds="Segmented Control" data-variant="Items=3"><span>Week</span><span class="on">Month</span><span>Year</span></div>
+      </div>
+      <div class="row wrap t-label-small" style="gap:var(--space-2)">
+        <span class="chip on row" data-ds="Chip" data-variant="Selected=True">All</span>
+        <span class="chip row" data-ds="Chip" data-variant="Selected=False">Income</span>
+        <span class="chip row" data-ds="Chip" data-variant="Selected=False">Expenses</span>
+        <span class="chip row" data-ds="Chip" data-variant="Selected=False">Groceries</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data display -->
+  <section class="col section" data-name="Section / Data display">
+    <h2 class="t-heading-h2">Data display</h2>
+    <div class="row wrap" style="gap:var(--space-6); align-items:stretch">
+
+      <div class="col card fill" style="min-width:240px" data-ds="Stat Card" data-variant="Trend=Up">
+        <span class="t-body-small secondary">Income</span>
+        <span class="t-heading-h2">$6,420.00</span>
+        <div class="row" style="gap:var(--space-2)">
+          <span class="badge pos row t-label-small" data-ds="Trend Badge" data-variant="Direction=Up, Meaning=Positive">↑ 8.2%</span>
+          <span class="t-body-small tertiary">vs last month</span>
+        </div>
+      </div>
+      <div class="col card fill" style="min-width:240px" data-ds="Stat Card" data-variant="Trend=Down">
+        <span class="t-body-small secondary">Spending</span>
+        <span class="t-heading-h2">$3,184.75</span>
+        <div class="row" style="gap:var(--space-2)">
+          <span class="badge pos row t-label-small" data-ds="Trend Badge" data-variant="Direction=Down, Meaning=Positive">↓ 4.1%</span>
+          <span class="t-body-small tertiary">vs last month</span>
+        </div>
+      </div>
+      <div class="col card fill" style="min-width:240px" data-ds="Stat Card" data-variant="Trend=Up">
+        <span class="t-body-small secondary">Dining out</span>
+        <span class="t-heading-h2">$486.30</span>
+        <div class="row" style="gap:var(--space-2)">
+          <span class="badge neg row t-label-small" data-ds="Trend Badge" data-variant="Direction=Up, Meaning=Negative">↑ 22%</span>
+          <span class="t-body-small tertiary">vs last month</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="row wrap" style="gap:var(--space-6); align-items:flex-start">
+      <div class="col card fill" style="min-width:320px; padding:0; gap:0" data-name="Transaction list">
+        <div class="txn row" data-ds="Transaction Row" data-variant="State=Default, Viewport=Mobile">
+          <div class="cat row" data-ds="Category Icon" data-variant="Category=Groceries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6 5 3H2"/></svg></div>
+          <div class="col fill"><span class="t-body-default">Whole Foods Market</span><span class="t-body-small tertiary">Groceries · Chase Checking</span></div>
+          <span class="t-label-default" data-ds="Amount" data-variant="Sign=Expense, Emphasis=Default">−$84.20</span>
+        </div>
+        <div class="txn row" data-ds="Transaction Row" data-variant="State=Default, Viewport=Mobile">
+          <div class="cat income row" data-ds="Category Icon" data-variant="Category=Income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+          <div class="col fill"><span class="t-body-default">Acme Corp Payroll</span><span class="t-body-small tertiary">Income · Chase Checking</span></div>
+          <span class="t-label-default positive" data-ds="Amount" data-variant="Sign=Income, Emphasis=Default">+$3,210.00</span>
+        </div>
+        <div class="txn row" data-ds="Transaction Row" data-variant="State=Default, Viewport=Mobile">
+          <div class="cat row" data-ds="Category Icon" data-variant="Category=Dining"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 3v4M17 3c-2 2-2 6 0 8v10"/></svg></div>
+          <div class="col fill"><span class="t-body-default">Nobu Downtown</span><span class="t-body-small tertiary">Dining · Amex Gold · Declined</span></div>
+          <span class="t-label-default negative" data-ds="Amount" data-variant="Sign=Expense, Emphasis=Alert">−$212.00</span>
+        </div>
+      </div>
+
+      <div class="col card fill" style="min-width:320px; gap:var(--space-5)" data-name="Budget rows">
+        <div class="col" style="gap:var(--space-2)" data-ds="Budget Row" data-variant="Status=On Track">
+          <div class="row" style="gap:var(--space-3)"><span class="t-body-default fill">Groceries</span><span class="t-label-default">$412 <span class="secondary">/ $600</span></span></div>
+          <div class="bar" data-ds="Progress Bar" data-variant="Status=On Track"><i style="width:69%; background:var(--chart-1)"></i></div>
+          <span class="t-body-small secondary">$188 left</span>
+        </div>
+        <div class="col" style="gap:var(--space-2)" data-ds="Budget Row" data-variant="Status=Near Limit">
+          <div class="row" style="gap:var(--space-3)"><span class="t-body-default fill">Transport</span><span class="t-label-default">$228 <span class="secondary">/ $250</span></span></div>
+          <div class="bar" data-ds="Progress Bar" data-variant="Status=Near Limit"><i style="width:91%; background:var(--chart-3)"></i></div>
+          <span class="t-body-small secondary">$22 left</span>
+        </div>
+        <div class="col" style="gap:var(--space-2)" data-ds="Budget Row" data-variant="Status=Over">
+          <div class="row" style="gap:var(--space-3)"><span class="t-body-default fill">Dining out</span><span class="t-label-default">$486 <span class="secondary">/ $400</span></span></div>
+          <div class="bar" data-ds="Progress Bar" data-variant="Status=Over"><i style="width:100%; background:var(--text-negative)"></i></div>
+          <span class="t-body-small negative">$86 over</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Swatches read straight from the :root tokens so the preview can't drift from the CSS.
+  const groups = {
+    'Surface': ['surface-page','surface-sunken','surface-card','surface-raised','surface-accent','surface-positive-subtle','surface-negative-subtle'],
+    'Text': ['text-primary','text-secondary','text-tertiary','text-positive','text-negative','text-on-accent'],
+    'Border': ['border-subtle','border-default','border-strong','border-focus'],
+    'Chart': ['chart-1','chart-2','chart-3','chart-4','chart-5'],
+  };
+  const css = getComputedStyle(document.documentElement);
+  const host = document.getElementById('swatches');
+  for (const [name, vars] of Object.entries(groups)) {
+    const card = document.createElement('div');
+    card.className = 'col card';
+    card.style.gap = 'var(--space-3)';
+    card.innerHTML = `<span class="t-heading-h3">${name}</span><div class="row wrap" style="gap:var(--space-3)"></div>`;
+    const grid = card.lastElementChild;
+    for (const v of vars) {
+      const hex = css.getPropertyValue('--' + v).trim();
+      grid.insertAdjacentHTML('beforeend',
+        `<div class="col swatch"><div class="chip-color" style="background:${hex}"></div>
+         <span class="t-label-small">${v.replace('-', '/')}</span><span class="t-body-small tertiary">${hex}</span></div>`);
+    }
+    host.appendChild(card);
+  }
+</script>
+</body>
+</html>
