@@ -13,6 +13,8 @@
 | Basic components (button, input, checkbox) | A template kit / by hand | AI is slow, misses variants, you won't understand the structure |
 | Variable library | By hand (learn it once, ~3h) | AI misses key tokens (disabled, borders) and invents usage |
 | Complex modules, dialogs, dashboards | Claude Code | This is where AI time is well spent |
+| Image cleanup, cutouts, resizes, mockups, asset exports | Photopea (`/edit-in-photopea`) | Free, browser-based; Claude drives it visibly via chrome-scratch. Assets only, not DS screens |
+| Social / marketing / pitch visuals, template-based work | Canva (`/edit-in-canva`) | Template-driven; not DS-bound. Product screens stay in Figma |
 
 ## Token budget habits
 
