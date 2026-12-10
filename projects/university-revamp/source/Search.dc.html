@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search overlay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1F3A}
+a{color:#fff;text-decoration:none}a:hover{color:#F4D35E}
+h2{font-family:'Bricolage Grotesque',sans-serif}
+:focus-visible{outline:3px solid #F4D35E;outline-offset:3px;border-radius:8px}
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; color: #fff; background: #0B1F3A; min-height: 100vh">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 32px">
+    <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid #22385A">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F4D35E" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <label for="q" style="position: absolute; left: -9999px">Search the site</label>
+      <input id="q" value="{{q}}" onChange="{{onType}}" placeholder="What are you looking for?" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #fff; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 56px; letter-spacing: -0.02em">
+      <a href="Main.dc.html" aria-label="Close search" style="flex: none; width: 52px; height: 52px; border-radius: 999px; border: 1px solid #2F4A70; display: grid; place-items: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </a>
+    </div>
+    <p style="margin: 16px 0 40px; font-size: 14px; color: #9FB0C6">Results for <strong style="color: #fff">“{{q}}”</strong> · grouped by type, live as you type</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div style="background: #12294A; border-radius: 20px; padding: 24px">
+          <h2 style="margin: 0 0 14px; font-size: 22px">General information</h2>
+          <a href="#" style="display: block; padding: 10px 0; border-bottom: 1px solid #22385A">We won an award <span style="color: #9FB0C6; font-size: 14px">· by Admissions</span></a>
+          <a href="#" style="display: block; padding: 10px 0">About us</a>
+        </div>
+        <div style="background: #12294A; border-radius: 20px; padding: 24px">
+          <h2 style="margin: 0 0 14px; font-size: 22px">Programs</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <a href="Program.dc.html" style="padding: 10px 16px; border-radius: 999px; background: #F4D35E; color: #0B1F3A; font-weight: 600">Biology</a>
+            <a href="Program.dc.html" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #2F4A70; font-weight: 600">Chemistry</a>
+          </div>
+        </div>
+      </div>
+      <div style="background: #12294A; border-radius: 20px; padding: 24px">
+        <h2 style="margin: 0 0 14px; font-size: 22px">Professors</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <a href="Professor.dc.html" style="display: block; border-radius: 16px; overflow: hidden; background: #0B1F3A">
+            <div style="height: 120px; background: #DCE5F0; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-size: 36px; font-weight: 800; color: #2B5DA8">DB</div>
+            <div style="padding: 12px; font-weight: 600; font-size: 15px">Dr. Barksalot</div>
+          </a>
+          <a href="Professor.dc.html" style="display: block; border-radius: 16px; overflow: hidden; background: #0B1F3A">
+            <div style="height: 120px; background: #FCE9C2; display: grid; place-items: center; font-family: 'Bricolage Grotesque'; font-size: 36px; font-weight: 800; color: #8A5A00">DM</div>
+            <div style="padding: 12px; font-weight: 600; font-size: 15px">Dr. Meowsalot</div>
+          </a>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div style="background: #12294A; border-radius: 20px; padding: 24px">
+          <h2 style="margin: 0 0 14px; font-size: 22px">Campuses</h2>
+          <a href="Campus.dc.html" style="display: block; padding: 10px 0; border-bottom: 1px solid #22385A">Downtown East</a>
+          <a href="Campus.dc.html" style="display: block; padding: 10px 0">Downtown West</a>
+        </div>
+        <div style="background: #12294A; border-radius: 20px; padding: 24px">
+          <h2 style="margin: 0 0 14px; font-size: 22px">Events</h2>
+          <a href="Events.dc.html" style="display: flex; gap: 14px; align-items: center">
+            <span style="flex: none; width: 52px; height: 58px; border-radius: 12px; background: #F4D35E; color: #0B1F3A; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 11px; font-weight: 700">FEB</span><span style="font-family: 'Bricolage Grotesque'; font-size: 22px; font-weight: 700; line-height: 1">03</span></span>
+            <span><span style="display: block; font-weight: 600">Field Lab Open House</span><span style="font-size: 14px; color: #9FB0C6">Biology · Downtown East</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":700}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: 'biology' }; }
+  renderVals() {
+    return { q: this.state.q, onType: (e) => this.setState({ q: e.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

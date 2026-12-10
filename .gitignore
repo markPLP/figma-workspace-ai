@@ -19,3 +19,6 @@ Thumbs.db
 
 # Secrets
 .env
+
+# Import bundle with embedded photos (regenerate with export_figma.py)
+figma-import.html

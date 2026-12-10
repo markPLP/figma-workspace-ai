@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home — mobile</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6F7F9}
+a{color:#0B1F3A;text-decoration:none}a:hover{color:#2B5DA8}
+h1,h2,h3,h4{font-family:'Bricolage Grotesque',sans-serif}
+:focus-visible{outline:3px solid #2B5DA8;outline-offset:3px;border-radius:8px}
+.lift{transition:transform .2s ease,box-shadow .2s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,31,58,.14)}
+.arrow{transition:transform .2s ease;display:inline-block}
+a:hover .arrow{transform:translateX(4px)}
+.zoom img{transition:transform 6s ease}.zoom:hover img{transform:scale(1.04)}
+</style>
+<style>
+body{margin:0} [hidden]{display:none} .menu{display:none}
+.dot{width:8px;height:8px;border-radius:999px;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.45)}
+.dot.on{width:28px;background:#F4D35E}
+.m{width:375px;margin:0 auto;overflow-x:hidden}
+.m .bar{padding:10px 16px!important;gap:8px!important;flex-wrap:nowrap!important}
+.m .bar>a{font-size:17px!important;flex:1}
+.m .mainnav,.m .deskonly{display:none!important}
+.m .menu{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;border:1px solid #D5DBE3;background:none;color:#0B1F3A}
+.m .herowrap{padding:8px!important}
+.m .hero{min-height:0!important;border-radius:28px!important}
+.m .herobody{padding:96px 20px 24px!important;gap:20px!important;flex-direction:column;align-items:stretch!important}
+.m .col{flex:none!important}
+.m h1{font-size:52px!important;line-height:.95!important}
+.m .col p{font-size:16px!important}
+.m .search{flex-wrap:wrap;border-radius:24px!important;padding:12px!important}
+.m .search input{min-height:44px;width:0}
+.m .search a{width:100%;text-align:center;box-sizing:border-box}
+.m .paths{padding:0 20px 20px!important}
+.m .paths>div{grid-template-columns:1fr!important}
+.m .sec{padding-left:16px!important;padding-right:16px!important}
+.m .sec:not(.band){padding-top:56px!important}
+.m .band{margin-top:56px!important}
+.m h2{font-size:32px!important;line-height:1.1!important}
+.m [data-ds=Slider]{height:520px!important}
+.m [data-ds=Slider]>div[aria-hidden]{background:linear-gradient(180deg,rgba(11,31,58,.3),rgba(11,31,58,.92) 70%)!important}
+.m .slidebody{padding:24px!important;right:0}
+.m h3{font-size:32px!important;line-height:1.1!important}
+.m .sec>div[style*="520px"]{flex-basis:100%!important;padding:20px!important}
+.m .sec>div[style*="520px"] h2{font-size:26px!important}
+.m .programs{padding:32px 20px!important;border-radius:28px!important}
+.m .programs div[style*="grid"]{grid-template-columns:1fr!important}
+.m .programs a[style*="min-height"]{min-height:150px!important}
+.m footer{margin-top:56px!important}
+.m footer>div{padding-left:16px!important;padding-right:16px!important;gap:32px!important}
+.m footer>div>div{flex:1 1 100%!important}
+</style>
+</head>
+<body>
+<div class="m">
+<div style="font-family: Inter, sans-serif; color: #0B1F3A; background: #F6F7F9; min-height: 100vh">
+
+<header data-ds="Header" style="position: sticky; top: 0; z-index: 5; background: rgba(246,247,249,0.94); border-bottom: 1px solid #E2E6EC">
+  <div class="bar" style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+    <a href="home-mobile.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px">
+      <span style="width: 34px; height: 34px; border-radius: 10px; background: #0B1F3A; color: #F4D35E; display: grid; place-items: center; font-size: 18px">F</span>
+      Fictional University
+    </a>
+    <nav class="mainnav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto; justify-content: center">
+      <a href="#" style="padding: 10px 14px; border-radius: 999px; font-weight: 500; font-size: 15px">About</a>
+      <a href="programs-mobile.html" style="padding: 10px 14px; border-radius: 999px; font-weight: 500; font-size: 15px">Programs</a>
+      <a href="events-mobile.html" style="padding: 10px 14px; border-radius: 999px; font-weight: 500; font-size: 15px">Events</a>
+      <a href="campuses-mobile.html" style="padding: 10px 14px; border-radius: 999px; font-weight: 500; font-size: 15px">Campuses</a>
+      <a href="#" style="padding: 10px 14px; border-radius: 999px; font-weight: 500; font-size: 15px">Blog</a>
+    </nav>
+    <div class="actions" style="display: flex; gap: 8px; align-items: center">
+      <a href="search-mobile.html" aria-label="Search" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #D5DBE3; display: grid; place-items: center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      </a>
+      <a href="notes-mobile.html" style="padding: 12px 18px; border-radius: 999px; font-weight: 600; font-size: 14px" class="deskonly">Log in</a>
+      <a href="#" style="padding: 12px 20px; border-radius: 999px; background: #F4D35E; color: #0B1F3A; font-weight: 600; font-size: 14px" class="deskonly">Apply</a>
+      <button class="menu" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="herowrap" style="padding: 16px">
+  <div class="hero" data-ds="Hero" style="position: relative; border-radius: 32px; overflow: hidden; min-height: 680px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: #0B1F3A">
+    <img src="../source/img/library-hero.jpg" alt="Vaulted reading room of the university library" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,31,58,0.30) 0%, rgba(11,31,58,0.45) 45%, rgba(11,31,58,0.92) 100%)"></div>
+    <div class="herobody" style="position: relative; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 120px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+      <div class="col" style="flex: 1 1 600px; min-width: 0">
+        <p style="margin: 0 0 20px; display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); font-size: 13px; font-weight: 600">
+          <span style="width: 8px; height: 8px; border-radius: 999px; background: #F4D35E"></span> Applications open for Fall 2027
+        </p>
+        <h1 style="margin: 0; font-size: clamp(52px, 7vw, 104px); line-height: 0.92; letter-spacing: -0.04em; font-weight: 800">Welcome.<br>You&#39;ll like<br>it <span style="background: #F4D35E; color: #0B1F3A; padding: 0 14px; border-radius: 18px">here.</span></h1>
+      </div>
+      <div class="col" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-bottom: 10px">
+        <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #E3E9F2">Explore majors, meet the professors who teach them, and find what&#39;s happening across every campus this week.</p>
+        <form class="search" data-ds="Search bar" style="display: flex; gap: 8px; background: #fff; border-radius: 999px; padding: 6px 6px 6px 22px; align-items: center">
+          <label for="major" style="position: absolute; left: -9999px">Search majors</label>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A6A80" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="major" placeholder="Biology, Math, English…" style="flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 16px; background: transparent; color: #0B1F3A">
+          <a href="program-mobile.html" style="padding: 14px 22px; border-radius: 999px; background: #0B1F3A; color: #fff; font-weight: 600; font-size: 15px; white-space: nowrap">Find your major</a>
+        </form>
+      </div>
+    </div>
+    <nav class="paths" data-ds="Audience pathways" aria-label="I am a" style="position: relative; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 0 32px 40px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.22)">
+        <a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; background: rgba(11,31,58,0.55); color: #fff"><span><span style="display: block; font-size: 12px; color: #C9D3E0; margin-bottom: 2px">I&#39;m a</span><span style="font-weight: 600; font-size: 17px">Future student</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; background: rgba(11,31,58,0.55); color: #fff"><span><span style="display: block; font-size: 12px; color: #C9D3E0; margin-bottom: 2px">I&#39;m a</span><span style="font-weight: 600; font-size: 17px">Current student</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; background: rgba(11,31,58,0.55); color: #fff"><span><span style="display: block; font-size: 12px; color: #C9D3E0; margin-bottom: 2px">I&#39;m</span><span style="font-weight: 600; font-size: 17px">Faculty &amp; staff</span></span><span class="arrow" aria-hidden="true">→</span></a>
+        <a href="#" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; background: rgba(11,31,58,0.55); color: #fff"><span><span style="display: block; font-size: 12px; color: #C9D3E0; margin-bottom: 2px">I&#39;m an</span><span style="font-weight: 600; font-size: 17px">International applicant</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </nav>
+  </div>
+</section>
+
+<section class="sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 0">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px">
+    <div>
+      <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #2B5DA8">Campus life</p>
+      <h2 style="margin: 0; font-size: 44px; letter-spacing: -0.025em; line-height: 1.05">What it&#39;s like to study here</h2>
+    </div>
+    <div style="display: flex; gap: 8px">
+      <button aria-label="Previous slide" id="prev" style="width: 48px; height: 48px; border-radius: 999px; border: 1px solid #D5DBE3; background: #fff; cursor: pointer; font-size: 18px; color: #0B1F3A">←</button>
+      <button aria-label="Next slide" id="next" style="width: 48px; height: 48px; border-radius: 999px; border: 0; background: #0B1F3A; cursor: pointer; font-size: 18px; color: #fff">→</button>
+    </div>
+  </div>
+  <div class="zoom" data-ds="Slider" style="position: relative; border-radius: 28px; overflow: hidden; height: 480px; background: #0B1F3A; color: #fff">
+    <img data-slide="0" src="../source/img/bus.jpg" alt="Empty city bus interior with rows of seats" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%">
+    <img data-slide="1" hidden src="../source/img/apples.jpg" alt="Three red apples on a patterned cloth" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%">
+    <img data-slide="2" hidden src="../source/img/bread.jpg" alt="Bowl of sliced baguette" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,31,58,0.88) 0%, rgba(11,31,58,0.55) 45%, rgba(11,31,58,0.05) 100%)"></div>
+    <div class="slidebody" style="position: absolute; left: 0; top: 0; bottom: 0; padding: 48px; max-width: 560px; display: flex; flex-direction: column; justify-content: space-between">
+      <div style="display: flex; gap: 8px; align-items: center">
+        <button class="dot on" aria-label="Show slide 1"></button><button class="dot" aria-label="Show slide 2"></button><button class="dot" aria-label="Show slide 3"></button>
+        <span style="margin-left: 8px; font-size: 13px; color: #C9D3E0"><span id="num">1</span> / 3</span>
+      </div>
+      <div>
+        <p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #F4D35E">Transportation</p>
+        <h3 style="margin: 0 0 14px; font-size: 52px; line-height: 1; letter-spacing: -0.025em">Free transportation</h3>
+        <p style="margin: 0 0 24px; font-size: 18px; line-height: 1.5; color: #E3E9F2">All students get a free unlimited bus card.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <a href="#" style="padding: 14px 22px; border-radius: 999px; background: #F4D35E; color: #0B1F3A; font-weight: 600">Learn more</a>
+          <a href="#" style="padding: 14px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.5); color: #fff; font-weight: 600">Bus routes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 0; display: flex; flex-wrap: wrap; gap: 32px">
+  <div style="flex: 1 1 520px; box-sizing: border-box; min-width: 0; background: #fff; border: 1px solid #E2E6EC; border-radius: 24px; padding: 32px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px">
+      <h2 style="margin: 0; font-size: 32px; letter-spacing: -0.02em">Upcoming events</h2>
+      <a href="events-mobile.html" style="font-weight: 600; font-size: 15px">All events <span class="arrow">→</span></a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="events-mobile.html" class="lift" style="display: flex; gap: 20px; padding: 16px; border-radius: 16px; align-items: center">
+        <span style="flex: none; width: 64px; height: 72px; border-radius: 14px; background: #0B1F3A; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #F4D35E">JAN</span><span style="font-family: 'Bricolage Grotesque'; font-size: 28px; font-weight: 700; line-height: 1">14</span></span>
+        <span style="flex: 1; min-width: 0"><span style="display: block; font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 20px; margin-bottom: 4px">Poetry in the 100</span><span style="display: block; color: #5A6A80; font-size: 15px; line-height: 1.5">An evening of student readings in the Hall of Letters. Open to all programs.</span></span>
+      </a>
+      <a href="events-mobile.html" class="lift" style="display: flex; gap: 20px; padding: 16px; border-radius: 16px; align-items: center">
+        <span style="flex: none; width: 64px; height: 72px; border-radius: 14px; background: #0B1F3A; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #F4D35E">JAN</span><span style="font-family: 'Bricolage Grotesque'; font-size: 28px; font-weight: 700; line-height: 1">22</span></span>
+        <span style="flex: 1; min-width: 0"><span style="display: block; font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 20px; margin-bottom: 4px">Math Meetup</span><span style="display: block; color: #5A6A80; font-size: 15px; line-height: 1.5">Puzzles, pizza and proofs with the Math faculty. Bring a friend.</span></span>
+      </a>
+    </div>
+  </div>
+  <div style="flex: 1 1 520px; box-sizing: border-box; min-width: 0; background: #F4D35E; border-radius: 24px; padding: 32px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px">
+      <h2 style="margin: 0; font-size: 32px; letter-spacing: -0.02em">From our blog</h2>
+      <a href="#" style="font-weight: 600; font-size: 15px">All posts <span class="arrow">→</span></a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <a href="#" class="lift" style="display: block; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.6)">
+        <span style="display: block; font-size: 13px; font-weight: 600; color: #6B5300; margin-bottom: 6px">Dec 02 · by the Admissions Office</span>
+        <span style="display: block; font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 20px; margin-bottom: 4px">We won an award</span>
+        <span style="display: block; color: #3B3418; font-size: 15px; line-height: 1.5">[POST EXCERPT]</span>
+      </a>
+      <a href="#" class="lift" style="display: block; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.6)">
+        <span style="display: block; font-size: 13px; font-weight: 600; color: #6B5300; margin-bottom: 6px">Nov 18 · by Student Life</span>
+        <span style="display: block; font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 20px; margin-bottom: 4px">Winter break housing</span>
+        <span style="display: block; color: #3B3418; font-size: 15px; line-height: 1.5">What stays open over the break and how to request a room extension.</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" style="max-width: 1280px; margin: 96px auto 0; padding: 0 32px">
+  <div class="programs" style="background: #0B1F3A; color: #fff; border-radius: 32px; padding: 56px 48px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px">
+      <div>
+        <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #F4D35E">Find a course</p>
+        <h2 style="margin: 0; font-size: 48px; letter-spacing: -0.025em; max-width: 640px; line-height: 1.02">Programs taught by people who love them.</h2>
+      </div>
+      <a href="programs-mobile.html" style="color: #fff; font-weight: 600; padding: 14px 22px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35)">Browse all programs <span class="arrow">→</span></a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+      <a href="program-mobile.html" class="lift" data-ds="Program card" style="padding: 28px; border-radius: 20px; overflow: hidden; gap: 12px; background: #F4D35E; color: #0B1F3A; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between"><img src="../source/img/program-biology.jpg" alt="Hand adjusting a microscope" style="display: block; width: calc(100% + 56px); height: 160px; object-fit: cover; margin: -28px -28px 8px"><span style="font-size: 13px; font-weight: 500">2 professors · 2 campuses</span><span style="display: flex; justify-content: space-between; align-items: flex-end"><span style="font-family: 'Bricolage Grotesque'; font-size: 32px; font-weight: 700">Biology</span><span class="arrow" aria-hidden="true" style="font-size: 22px">→</span></span></a>
+      <a href="program-mobile.html" class="lift" data-ds="Program card" style="padding: 28px; border-radius: 20px; overflow: hidden; gap: 12px; background: #15305A; color: #fff; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between"><img src="../source/img/program-math.jpg" alt="Wooden abacus" style="display: block; width: calc(100% + 56px); height: 160px; object-fit: cover; margin: -28px -28px 8px"><span style="font-size: 13px; color: #C9D3E0">1 professor · Downtown West</span><span style="display: flex; justify-content: space-between; align-items: flex-end"><span style="font-family: 'Bricolage Grotesque'; font-size: 32px; font-weight: 700">Math</span><span class="arrow" aria-hidden="true" style="font-size: 22px">→</span></span></a>
+      <a href="program-mobile.html" class="lift" data-ds="Program card" style="padding: 28px; border-radius: 20px; overflow: hidden; gap: 12px; background: #15305A; color: #fff; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between"><img src="../source/img/program-english.jpg" alt="Open book" style="display: block; width: calc(100% + 56px); height: 160px; object-fit: cover; margin: -28px -28px 8px"><span style="font-size: 13px; color: #C9D3E0">1 professor · Downtown East</span><span style="display: flex; justify-content: space-between; align-items: flex-end"><span style="font-family: 'Bricolage Grotesque'; font-size: 32px; font-weight: 700">English</span><span class="arrow" aria-hidden="true" style="font-size: 22px">→</span></span></a>
+      <a href="program-mobile.html" class="lift" data-ds="Program card" style="padding: 28px; border-radius: 20px; overflow: hidden; gap: 12px; background: #15305A; color: #fff; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between"><img src="../source/img/program-chemistry.jpg" alt="Row of laboratory flasks" style="display: block; width: calc(100% + 56px); height: 160px; object-fit: cover; margin: -28px -28px 8px"><span style="font-size: 13px; color: #C9D3E0">[NEW PROGRAM]</span><span style="display: flex; justify-content: space-between; align-items: flex-end"><span style="font-family: 'Bricolage Grotesque'; font-size: 32px; font-weight: 700">Chemistry</span><span class="arrow" aria-hidden="true" style="font-size: 22px">→</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 0">
+  <h2 style="margin: 0 0 28px; font-size: 44px; letter-spacing: -0.025em; line-height: 1.05">Your next step</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+    <a href="campuses-mobile.html" class="lift" style="padding: 28px; border-radius: 24px; background: #fff; border: 1px solid #E2E6EC; display: flex; flex-direction: column; gap: 12px">
+      <span style="width: 48px; height: 48px; border-radius: 14px; background: #E8EEF7; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B5DA8" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>
+      <span style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 24px">Plan a visit</span>
+      <span style="color: #5A6A80; font-size: 15px; line-height: 1.5">See our campuses in person and sit in on a class.</span>
+    </a>
+    <a href="#" class="lift" style="padding: 28px; border-radius: 24px; background: #fff; border: 1px solid #E2E6EC; display: flex; flex-direction: column; gap: 12px">
+      <span style="width: 48px; height: 48px; border-radius: 14px; background: #FCF3D2; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6A00" stroke-width="2" aria-hidden="true"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4M9 13h6M9 17h4"></path></svg></span>
+      <span style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 24px">Apply now</span>
+      <span style="color: #5A6A80; font-size: 15px; line-height: 1.5">Start your application for Fall 2027. Deadline: [DATE].</span>
+    </a>
+    <a href="#" class="lift" style="padding: 28px; border-radius: 24px; background: #fff; border: 1px solid #E2E6EC; display: flex; flex-direction: column; gap: 12px">
+      <span style="width: 48px; height: 48px; border-radius: 14px; background: #FDEBE6; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A3311A" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg></span>
+      <span style="font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 24px">Ask a question</span>
+      <span style="color: #5A6A80; font-size: 15px; line-height: 1.5">Talk to admissions about programs, fees and housing.</span>
+    </a>
+  </div>
+</section>
+
+<footer data-ds="Footer" style="margin-top: 112px; background: #0B1F3A; color: #C9D3E0">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; gap: 48px">
+    <div style="flex: 2 1 320px">
+      <p style="margin: 0 0 16px; font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 28px; color: #fff">Fictional University</p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; max-width: 360px">[ADDRESS] · [PHONE] · [EMAIL]</p>
+    </div>
+    <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 15px"><strong style="color: #fff">Explore</strong><a href="#" style="color: #C9D3E0">About us</a><a href="programs-mobile.html" style="color: #C9D3E0">Programs</a><a href="events-mobile.html" style="color: #C9D3E0">Events</a><a href="campuses-mobile.html" style="color: #C9D3E0">Campuses</a></div>
+    <div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 15px"><strong style="color: #fff">Learn</strong><a href="#" style="color: #C9D3E0">Legal</a><a href="#" style="color: #C9D3E0">Privacy</a><a href="#" style="color: #C9D3E0">Careers</a></div>
+    <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; font-size: 15px"><strong style="color: #fff">Connect with us</strong>
+      <div style="display: flex; gap: 8px">
+        <a href="#" aria-label="Facebook" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #2A3E5C; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px">fb</a>
+        <a href="#" aria-label="Instagram" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #2A3E5C; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px">ig</a>
+        <a href="#" aria-label="LinkedIn" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #2A3E5C; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 13px">in</a>
+      </div>
+    </div>
+  </div>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 20px 32px 32px; border-top: 1px solid #1E3352; font-size: 13px">© 2027 Fictional University</div>
+</footer>
+</div>
+</div>
+<script>
+const S=[['Transportation','Free transportation','All students get a free unlimited bus card.','Learn more','Bus routes'],
+['Wellbeing','An apple a day','Our dentistry program recommends eating apples.','Dentistry','Health center'],
+['Dining','Free food','Fictional University offers lunch plans for those in need.','Meal plans','Apply']];
+let i=0;const box=document.querySelector('.slidebody'),dots=[...document.querySelectorAll('.dot')];
+function show(k){i=(k+3)%3;document.querySelectorAll('[data-slide]').forEach(e=>e.hidden=+e.dataset.slide!==i);
+dots.forEach((d,n)=>d.classList.toggle('on',n===i));document.getElementById('num').textContent=i+1;
+[box.querySelector('h3').previousElementSibling,box.querySelector('h3'),box.querySelector('h3').nextElementSibling,...box.querySelectorAll('a')].forEach((e,n)=>e.textContent=S[i][n]);}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+dots.forEach((d,n)=>d.onclick=()=>show(n));
+</script>
+<style>
+/* 44px touch targets and small-screen fixes */
+.m header .bar>a:first-child,.m footer a,.m nav[aria-label=Breadcrumb] a{display:inline-flex;align-items:center;min-height:44px}
+.m a:has(>.arrow):not([class]),.m a[href^="events-"]:not([class]):has(>.arrow),.m a[href="#"]:not([class]):has(>.arrow){display:inline-flex;align-items:center;gap:4px;min-height:44px}
+.m .dot{position:relative}.m .dot::after{content:"";position:absolute;inset:-18px -4px}
+.m button[style*="height: 40px"]{height:44px!important}
+#root.m a[style*="padding: 10px"]{display:flex!important;align-items:center;min-height:44px;box-sizing:border-box}
+#root.m input[style*="font-size: 56px"]{min-height:44px}
+#root.m a[style*="padding: 10px 16px"]{display:inline-flex!important}
+.m a[style*="padding: 12px 20px; border-radius: 999px"]{min-height:44px;box-sizing:border-box}
+.m .sec>div[style*="520px"]>div:first-child{flex-wrap:wrap;column-gap:12px}
+.m article>a[style*="padding: 20px"]{flex-wrap:wrap;gap:12px!important}
+.m div[style*="translate(-50%, -100%)"]:first-of-type>div[style*="nowrap"]{margin-left:32px}
+.m footer{margin-top:56px!important}
+.m footer>div{padding-left:16px!important;padding-right:16px!important;gap:32px!important}
+.m footer>div>div{flex:1 1 100%!important}
+.m nav[aria-label=Breadcrumb]{align-items:center}
+#mnav{display:none}
+.m #mnav.open{display:flex;flex-direction:column;padding:8px 16px 20px;border-top:1px solid #E2E6EC;background:#F6F7F9;font:500 17px Inter,sans-serif}
+#mnav a{display:flex;align-items:center;min-height:48px;color:#0B1F3A;text-decoration:none;border-bottom:1px solid #EEF1F5}
+#mnav a.btn{justify-content:center;border:1px solid #D5DBE3;border-radius:999px;margin-top:12px;font-weight:600;font-size:15px}
+#mnav a.accent{background:#F4D35E;border-color:#F4D35E}
+@media (max-width:760px){.m{width:auto!important}}
+</style>
+<script>
+(function(){
+const LINKS='<a href="#">About</a><a href="programs-mobile.html">Programs</a><a href="events-mobile.html">Events</a><a href="campuses-mobile.html">Campuses</a><a href="#">Blog</a>',VIEW='mobile',mq=matchMedia('(max-width:760px)');
+function layout(){const w=document.getElementById('root')||document.body.firstElementChild;w.classList.toggle('m',VIEW==='mobile'||mq.matches)}
+mq.addEventListener('change',layout);layout();
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.menu');if(!b)return;
+  const head=b.closest('header');let n=head.querySelector('#mnav');
+  if(!n){const notes=location.pathname.includes('notes-');
+    head.insertAdjacentHTML('beforeend','<nav id="mnav" aria-label="Mobile">'+LINKS+(notes
+      ?'<a class="btn accent" href="#">My notes</a><a class="btn" href="home-'+VIEW+'.html">Log out</a>'
+      :'<a class="btn" href="notes-'+VIEW+'.html">Log in</a><a class="btn accent" href="#">Apply</a>')+'</nav>');
+    n=head.querySelector('#mnav')}
+  b.setAttribute('aria-expanded',n.classList.toggle('open'));
+});
+})();
+</script></body>
+</html>
